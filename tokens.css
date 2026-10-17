@@ -1,0 +1,127 @@
+/* ==========================================================================
+   STITCHLOOP DESIGN TOKENS
+   Loaded before styles.css. Every colour, size, radius, shadow and motion
+   value used by the page lives here; styles.css only references these.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: surfaces & ink ------------------------------------------ */
+  --color-paper: #ffffff; /* page background */
+  --color-paper-soft: #f4f6fb; /* quiet panels, pattern cards */
+  --color-ink: #161a2c; /* primary text (15.9:1 on paper) */
+  --color-ink-muted: #555b6e; /* secondary text (6.8:1 on paper) */
+  --color-line: #dcdfe8; /* hairlines, input borders at rest */
+  --color-line-strong: #9aa1b5; /* input borders on hover */
+
+  /* ---- Colour: the one accent -------------------------------------------- */
+  --color-cobalt: #1f45d6; /* accent, links, stitch line (7.3:1 on paper) */
+  --color-cobalt-hover: #1937ac;
+  --color-cobalt-press: #132a85;
+  --color-cobalt-tint: #eef2ff; /* selected-state wash */
+  --color-on-cobalt: #ffffff; /* text on cobalt (7.3:1) */
+
+  /* ---- Colour: garment swatches (product colours, not UI accents) -------- */
+  --garment-chalk: #f7f6f2;
+  --garment-ink: #20253a;
+  --garment-stone: #c9ccd3;
+  --garment-cobalt: #1f45d6;
+  --garment-outline: #161a2c;
+
+  /* ---- Colour: states ---------------------------------------------------- */
+  --color-error: #b42318; /* 6.5:1 on paper */
+  --color-error-tint: #fef1f0;
+  --color-success: #17683f; /* 6.6:1 on paper */
+  --color-success-tint: #edf7f1;
+  --color-disabled-bg: #eceef3;
+  --color-disabled-ink: #7a8092; /* 4.0:1 — only for inactive controls */
+
+  /* ---- Typography -------------------------------------------------------- */
+  --font-display: "Futura", "Futura PT", "Century Gothic", "Avenir Next",
+    "Trebuchet MS", sans-serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  /* Major-third scale (1.25), display sizes fluid between mobile & desktop */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.4414rem);
+  --text-2xl: clamp(2.25rem, 1.4rem + 3.2vw, 3.8147rem);
+  --text-step: clamp(3.5rem, 2rem + 6vw, 7.5rem); /* big process numeral */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+
+  --tracking-display: -0.02em;
+  --measure: 62ch; /* max line length for body copy */
+
+  /* ---- Spacing (4px base) ------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-max: 76rem;
+  --control-height: 2.75rem; /* minimum touch target for buttons & inputs */
+  --canvas-inset: 12px; /* gap between garment canvas edge and stitch line */
+
+  /* ---- Radii (hierarchy: control < field < card < canvas) ---------------- */
+  --radius-sm: 6px; /* buttons, chips */
+  --radius-md: 10px; /* inputs */
+  --radius-lg: 18px; /* panels */
+  --radius-xl: 28px; /* garment canvas */
+  --radius-round: 999px; /* swatch dots */
+
+  /* ---- Borders, stitch line & shadows ------------------------------------ */
+  --border-hairline: 1px solid var(--color-line);
+  --border-field: 1.5px solid var(--color-line-strong);
+  --stitch-width: 2px;
+  --stitch-dash: 9px;
+  --stitch-gap: 7px;
+  --stitch: var(--stitch-width) dashed var(--color-cobalt);
+  --shadow-raised: 0 1px 2px rgb(22 26 44 / 0.06),
+    0 8px 24px -12px rgb(22 26 44 / 0.18);
+  --shadow-dialog: 0 24px 64px -16px rgb(22 26 44 / 0.35);
+  --backdrop: rgb(22 26 44 / 0.45);
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+
+  /* ---- Focus ring -------------------------------------------------------- */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --focus-color: var(--color-cobalt);
+  --focus-ring: var(--focus-width) solid var(--focus-color);
+
+  /* ---- Interaction states (applied via styles.css) ----------------------- */
+  --state-hover-lift: -1px;
+  --state-press-scale: 0.98;
+  --state-disabled-opacity: 0.55;
+  --state-loading-cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --state-hover-lift: 0px;
+    --state-press-scale: 1;
+  }
+}
